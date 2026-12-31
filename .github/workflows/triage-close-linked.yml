@@ -9,21 +9,7 @@ name: triage-close-linked
 permissions:
   contents: read
 
-on:
-  pull_request_target:
-    types: [closed]
-  workflow_dispatch:
-    inputs:
-      pr_number:
-        description: "Merged PR whose description to read"
-        required: true
-        type: string
-      dry_run:
-        description: "Log targets without closing them"
-        required: false
-        type: boolean
-        default: true
-
+on: workflow_dispatch
 jobs:
   close-linked:
     if: >
