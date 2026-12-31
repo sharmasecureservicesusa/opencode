@@ -12,28 +12,7 @@ name: bot-nix-hashes
 permissions:
   contents: read
 
-on:
-  workflow_dispatch:
-  push:
-    branches: [dev]
-    # Mirrored in .github/nix-hashes/publish.sh.
-    paths:
-      - "bun.lock"
-      - "package.json"
-      - "packages/*/package.json"
-      - "services/*/package.json"
-      - "flake.nix"
-      - "flake.lock"
-      - "nix/node_modules.nix"
-      - "nix/desktop.nix"
-      - "nix/scripts/**"
-      - "patches/**"
-      - "packages/desktop/Cargo.lock"
-      - "packages/desktop/crates/terminal/build.rs"
-      - "packages/desktop/crates/terminal/build_support.rs"
-      - ".github/nix-hashes/**"
-      - ".github/workflows/bot-nix-hashes.yml"
-
+on: workflow_dispatch
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
