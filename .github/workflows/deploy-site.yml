@@ -12,13 +12,7 @@ name: deploy-site
 #   .github/release/cf, and runs only .github/release/deploy-site.sh, which
 #   refuses an artifact whose config is not the pinned target in
 #   .github/release/targets/site/<stage>/.
-on:
-  push:
-    branches:
-      - dev
-      - production
-  workflow_dispatch:
-
+on: workflow_dispatch
 concurrency:
   group: deploy-site-${{ github.ref_name }}
   cancel-in-progress: false
