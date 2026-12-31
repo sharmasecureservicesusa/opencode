@@ -11,12 +11,7 @@ name: deploy-update
 #   .github/release/wrangler, and runs only .github/release/deploy-update.sh.
 #   The Worker's name, routes, custom domain, D1 database and Pipelines stream
 #   are the complete pinned wrangler.json in .github/release/targets/update/.
-on:
-  push:
-    branches:
-      - production
-  workflow_dispatch:
-
+on: workflow_dispatch
 concurrency:
   group: deploy-update-${{ github.ref_name }}
   cancel-in-progress: false
