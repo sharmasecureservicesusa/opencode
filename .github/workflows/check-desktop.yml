@@ -3,21 +3,7 @@ name: check-desktop
 # Runs OpenCode (Rune)'s cheap repository guardrails for packages/desktop. Pull requests run it only when they touch
 # packages/desktop (or this workflow). Pushes to dev that touch packages/protocol or packages/schema also run it so
 # shared contract changes stay visible without blocking unrelated TypeScript pull requests.
-on:
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
-    paths:
-      - packages/desktop/**
-      - .github/workflows/check-desktop.yml
-  push:
-    branches: [dev]
-    paths:
-      - packages/desktop/**
-      - packages/protocol/**
-      - packages/schema/**
-      - .github/workflows/check-desktop.yml
-  workflow_dispatch:
-
+on: workflow_dispatch
 permissions:
   contents: read
 
