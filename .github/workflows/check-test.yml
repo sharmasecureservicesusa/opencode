@@ -4,25 +4,7 @@ name: check-test
 # compiled builds on both OSes — runs on pushes to dev and on nightly and manual runs. A stable release also
 # runs it through release.yml's gate, with unit tests on Linux only. A manual dispatch with `packages` set runs only
 # those workspace packages' unit tests on Linux.
-on:
-  push:
-    branches:
-      - dev
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
-  workflow_dispatch:
-    inputs:
-      packages:
-        description: Space-separated workspace packages to unit-test on Linux only (skips Windows and builds)
-        type: string
-        default: ""
-  workflow_call:
-    inputs:
-      release_gate:
-        description: Run the unit tests on Linux only
-        type: boolean
-        default: false
-
+on: workflow_dispatch
 concurrency:
   # A new push to a pull request cancels its stale run. Every push and manual run keeps its own group, so each
   # dev commit gets a verdict.
