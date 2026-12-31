@@ -11,45 +11,7 @@ run-name: "${{ inputs.revoke_engine && format('revoke-engine {0}', inputs.revoke
 # - plan decides version, channel, and npm dist-tag from the event, inputs, and ref; only a dispatch with bump/version
 #   on dev reaches latest. .github/release/ and this file are the security boundary for releases.
 
-on:
-  schedule:
-    - cron: "17 */6 * * *"
-  workflow_dispatch:
-    inputs:
-      bump:
-        description: "Bump major, minor, or patch (leave 'none' for dev builds, explicit version, or set-staging)"
-        required: false
-        type: choice
-        default: none
-        options: [none, major, minor, patch]
-      version:
-        description: "Override version (optional)"
-        required: false
-        type: string
-      release_notes:
-        description: "Reviewed V2 release notes for CHANGELOG.md and the GitHub release (required with bump or version)"
-        required: false
-        type: string
-      staging_percentage:
-        description: "Staged rollout percentage 0..100 for latest desktop (with version + empty notes, runs set-staging)"
-        required: false
-        type: string
-      dry_run:
-        description: "Run full build/sign/publish dry-run rehearsal without release environment or publishing"
-        required: false
-        type: boolean
-        default: false
-      revoke_engine:
-        description: "Kill switch: revoke sidecar engine version(s) (<dev|latest>:<browser|office>:<ver>[,<ver>...], e.g. dev:browser:158.0.7-60)"
-        required: false
-        type: string
-        default: ""
-      revoke_desktop:
-        description: "Kill switch: revoke desktop version(s) (<dev|latest>:<ver>[,<ver>...], e.g. dev:0.0.0-dev-1450)"
-        required: false
-        type: string
-        default: ""
-
+on: workflow_dispatch
 concurrency:
   # Give each revoke, dry-run, or set-staging dispatch its own workflow-level group so emergency ops and rehearsals
   # never queue behind or block real builds; job-level concurrency serializes publish/revoke writes per channel.
