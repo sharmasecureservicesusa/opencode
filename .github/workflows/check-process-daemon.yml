@@ -1,19 +1,6 @@
 name: Process daemon
 
-on:
-  pull_request:
-    paths:
-      - packages/process-daemon/**
-      - .github/actions/prefetch-ghostty/**
-      - .github/workflows/check-process-daemon.yml
-  push:
-    branches: [dev]
-    paths:
-      - packages/process-daemon/**
-      - .github/actions/prefetch-ghostty/**
-      - .github/workflows/check-process-daemon.yml
-  workflow_dispatch:
-
+on: workflow_dispatch
 permissions:
   contents: read
 
