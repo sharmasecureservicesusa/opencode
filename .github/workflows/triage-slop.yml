@@ -3,10 +3,7 @@ name: triage-slop
 permissions:
   contents: read
 
-on:
-  pull_request_target:
-    types: [labeled]
-
+on: workflow_dispatch
 jobs:
   close-slop:
     runs-on: ubuntu-latest
